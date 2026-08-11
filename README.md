@@ -56,3 +56,8 @@ sam deploy
 Now test the endpoint - it will look something like https://vsb59a7o89.execute-api.ap-southeast-2.amazonaws.com/prod 
 
 The URI endpoints in the API Specification are either /all OR /1 or /2 or /3 with these numbers being the emnployee id.
+Example:
+```bash
+https://vsb59a7o89.execute-api.ap-southeast-2.amazonaws.com/prod/employee/all
+https://vsb59a7o89.execute-api.ap-southeast-2.amazonaws.com/prod/employee/2
+```
