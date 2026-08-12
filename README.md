@@ -52,7 +52,7 @@ mvn test package
 sam build
 sam deploy
 ```
-If you make changes and want to republish, simply re-run the same commands above and a change set will be generated.  It is recommended that you include a resource policy for the API that restricts calls to the endpoint by IP address.  Get your mulesoft private space OR your local machine IP address and update the following resource policy in API Manager for the API:
+If you make changes and want to republish, simply re-run the same commands above and a change set will be generated.  It is recommended that you include a resource policy for the API that restricts calls to the endpoint by IP address.  Get your mulesoft private space OR your local machine IP address and update the following resource policy in API Manager for the API with your IP addresses in CIDR format:
 ```json
 {
   "Version": "2012-10-17",
@@ -71,9 +71,9 @@ If you make changes and want to republish, simply re-run the same commands above
       "Condition": {
         "NotIpAddress": {
           "aws:SourceIp": [
-            "3.24.174.237/32",
-            "32.237.61.55/32",
-            "3.107.146.163/32"
+            "1.2.3.4/32",
+            "5.6.7.8/32",
+            "9.10.11.12/32"
           ]
         }
       }
