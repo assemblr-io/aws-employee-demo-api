@@ -52,6 +52,36 @@ mvn test package
 sam build
 sam deploy
 ```
+If you make changes and want to republish, simply re-run the same commands above and a change set will be generated.  It is recommended that you include a resource policy for the API that restricts calls to the endpoint by IP address.  Get your mulesoft private space OR your local machine IP address and update the following resource policy in API Manager for the API:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "execute-api:Invoke",
+      "Resource": "arn:aws:execute-api:*:*:*"
+    },
+    {
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "execute-api:Invoke",
+      "Resource": "arn:aws:execute-api:*:*:*",
+      "Condition": {
+        "NotIpAddress": {
+          "aws:SourceIp": [
+            "3.24.174.237/32",
+            "32.237.61.55/32",
+            "3.107.146.163/32"
+          ]
+        }
+      }
+    }
+  ]
+}
+```
+
 ## 6. Test it in Postman or your tool of choice
 Now test the endpoint - it will look something like https://vsb59a7o89.execute-api.ap-southeast-2.amazonaws.com/prod 
 
